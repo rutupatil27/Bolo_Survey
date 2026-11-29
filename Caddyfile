@@ -1,0 +1,10 @@
+# HTTPS in front of Bolo Survey (used by docker-compose.prod.yml).
+# Caddy gets and renews a free Let's Encrypt certificate for DOMAIN by itself.
+# DOMAIN comes from .env, e.g.  DOMAIN=bolosurvey.example.in
+# No domain? Use the server IP with sslip.io:  DOMAIN=203-0-113-10.sslip.io
+
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy frontend:3000
+	header Strict-Transport-Security "max-age=31536000"
+}

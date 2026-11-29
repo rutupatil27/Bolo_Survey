@@ -1,0 +1,32 @@
+# Production on a server, with HTTPS (needed for the mic, GPS and installing the app).
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Needs in .env:  DOMAIN (a name pointing at this server), DATA_KEY, and optionally GEMINI_API_KEY.
+# Only ports 80 and 443 are public; the app and the API stay inside Docker.
+
+services:
+  frontend:
+    ports: !reset []
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on:
+      - frontend
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      - DOMAIN=${DOMAIN:?Set DOMAIN in .env (e.g. 203-0-113-10.sslip.io)}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  caddy-data:
+  caddy-config:

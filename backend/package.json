@@ -1,0 +1,21 @@
+{
+  "name": "bolo-survey-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bolo Survey API: interprets spoken survey answers (Gemini or offline rules) and stores confirmed records.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  }
+}

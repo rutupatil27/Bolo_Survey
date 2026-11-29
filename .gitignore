@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env
+.env.local
+backend/data/
+*.db
+npm-debug.log*
+.DS_Store
+.next-check/
+
+# Local editor/assistant settings
+.claude/
+
+# Gemini voice cache
+tts-cache/
