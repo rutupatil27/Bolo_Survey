@@ -6,6 +6,33 @@ Government surveys (census, water supply, welfare-scheme verification) are colle
 
 **Bolo Survey** asks each question **aloud in the resident's language**, understands the spoken answer, **checks it for consistency**, **reads every answer back for confirmation**, and sends the record to an office supervisor to **verify** before it counts in the **report**.
 
+## ⚡ For judges: try it in 2 minutes
+
+```bash
+git clone https://github.com/rutupatil27/Bolo_Survey.git
+cd Bolo_Survey
+docker compose up --build
+```
+
+1. Open **http://localhost:3000**. The first visit opens **"Create the admin account"** (there is no default password), so choose any name, username and password, and you are logged in as admin.
+2. **No API key is needed.** Answers are understood by the built-in offline rules. Optional: copy `.env.example` to `.env` and add a free `GEMINI_API_KEY` for AI understanding, auto-translation and a Gemini voice for languages your device cannot speak.
+3. Use **Google Chrome** and allow the microphone. (Speech recognition uses Chrome's built-in service, so it needs internet; answers can always be typed too.)
+
+**Things to try**
+
+| Try this | Where |
+|---|---|
+| Start interview → pick **Marathi** → **"🌐 No, the app asks"** → the app asks every question in Marathi and fills the answers in, while you follow in English | Home |
+| Same survey with **"🗣️ Yes, I will ask"**: the app stays silent, you ask, tap 🎤, and the resident's answer fills in | Home |
+| At the end: one summary of every question and answer, read back once, then **confirm and submit**, and say **"next home"** | Interview |
+| Create a survey by speaking: *"Create survey Electricity check, add question does your home have electricity yes or no"* | 🎤 button / Survey builder |
+| See what was **said** next to what was **recorded**, with GPS, consent and photo, then Verify or Flag | ✅ Verify responses |
+| Results per question, CSV / JSON export | 📊 Reports |
+| Add an enumerator with a block, log in as them, and see that they only see their own block | 👥 People & privacy |
+| Your logged-in devices, sign out other devices, change password | My account |
+
+**Live demo:** the link and demo logins are in our submission notes (kept out of this public repo on purpose).
+
 ## The workflow
 
 ```
@@ -15,9 +42,13 @@ Government surveys (census, water supply, welfare-scheme verification) are colle
 2. ASSIGN   Admin adds enumerators and supervisors and assigns each their
             blocks / wards / villages.
 3. ASK      The enumerator logs in on a phone, picks the survey, block, the
-            resident's language and a mode:
-              🧑‍💼 With surveyor     – the surveyor checks every recorded answer
-              🙋 Resident alone    – the app asks, the resident speaks
+            resident's language and answers "Do you speak the resident's language?":
+              🗣️ Yes, I will ask   – the surveyor asks each question; the app stays
+                                     silent, listens to the resident, fills it in
+              🌐 No, the app asks  – the app asks every question in the resident's
+                                     language and fills it in; the surveyor follows
+                                     everything in their own language
+              🙋 Resident alone    – no surveyor: the app asks, the resident speaks
 4. CONSENT  Nothing is recorded until the resident agrees — by voice ("haan"),
             a tap, or a signature / thumb mark drawn on the screen.
             GPS location of the house is captured in the background.
@@ -53,7 +84,8 @@ The first visit asks you to create the admin account (there is no default passwo
 
 ## Security and privacy
 
-- **Logins** with scrypt-hashed passwords, 12-hour sessions, lock after 5 wrong attempts, no default password.
+- **Logins** with scrypt-hashed passwords, lock after 5 wrong attempts, no default password.
+- **Session management:** a login ends after 12 hours or 6 idle hours; at most 5 devices per person; every user can see their logged-in devices and sign one or all others out; an admin can sign a person out everywhere (lost phone, staff left).
 - **Encryption at rest** (AES-256-GCM) for names, addresses, GPS, photos and consent. Set `DATA_KEY` in `.env` (see `.env.example`).
 - **Access control on the server** for every route (role + assigned blocks), not just hidden buttons.
 - **Consent required** before any record is saved.
