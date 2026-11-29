@@ -13,3 +13,6 @@ npm-debug.log*
 
 # Gemini voice cache
 tts-cache/
+
+# Hackathon deliverables made locally (PDFs etc.)
+submission/
