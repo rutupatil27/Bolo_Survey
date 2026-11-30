@@ -60,9 +60,15 @@ function dataKey() {
   const fromEnv = (process.env.DATA_KEY || "").trim();
   if (fromEnv) {
     const k = Buffer.from(fromEnv, "base64");
-    if (k.length !== 32) throw new Error("DATA_KEY must be 32 bytes, base64-encoded (openssl rand -base64 32).");
-    cachedKey = k;
-    return k;
+    if (k.length === 32 && /^[A-Za-z0-9+/]{43}=?$/.test(fromEnv)) {
+      cachedKey = k;
+      return k;
+    }
+    // Any other secret text (e.g. a host's "Generate" button) is turned into a
+    // 32-byte key with SHA-256. It must still be long and random.
+    if (fromEnv.length < 16) throw new Error("DATA_KEY is too short: use at least 16 random characters (openssl rand -base64 32).");
+    cachedKey = crypto.createHash("sha256").update(fromEnv, "utf8").digest();
+    return cachedKey;
   }
   const dir = process.env.DATA_DIR || path.join(__dirname, "..", "data");
   fs.mkdirSync(dir, { recursive: true });
