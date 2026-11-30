@@ -1,0 +1,29 @@
+# Render Blueprint for the Bolo Survey API (free web service).
+# Render: New -> Blueprint -> pick this repo. The frontend goes on Vercel
+# (root directory "frontend", env BACKEND_URL = this service's https URL).
+#
+# Free-plan note: the disk is wiped when the service sleeps or restarts, so the
+# database starts fresh each time. DEMO_ADMIN_USER / DEMO_ADMIN_PASSWORD re-create
+# the admin automatically so the app always opens at the login screen.
+
+services:
+  - type: web
+    name: bolo-survey-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false # paste your key in the Render dashboard; never commit it
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: DATA_KEY
+        generateValue: true
+      - key: DEMO_ADMIN_USER
+        sync: false
+      - key: DEMO_ADMIN_PASSWORD
+        sync: false

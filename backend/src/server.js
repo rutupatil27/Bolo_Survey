@@ -25,6 +25,7 @@ function housekeeping() {
   }
 }
 housekeeping();
+require("./demo").ensureDemoAdmin(store);
 setInterval(housekeeping, 24 * 60 * 60 * 1000).unref();
 
 const PORT = Number(process.env.PORT || 4000);

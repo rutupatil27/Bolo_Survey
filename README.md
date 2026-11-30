@@ -175,6 +175,15 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 Caddy ([Caddyfile](Caddyfile)) gets a free HTTPS certificate for `DOMAIN`. No domain? Use the server IP: `DOMAIN=203-0-113-10.sslip.io`.
 Only ports 80/443 are public; the API and database stay inside Docker. Data lives in the `survey-data` volume: back it up together with `DATA_KEY`.
 
+### Free demo link: Vercel (frontend) + Render (backend)
+
+1. **Render:** New → Blueprint → this repo. [render.yaml](render.yaml) sets up the API (root `backend`, Node 22+, free plan).
+   In the dashboard, fill `GEMINI_API_KEY` (optional), `DEMO_ADMIN_USER` and `DEMO_ADMIN_PASSWORD`. `DATA_KEY` is generated for you.
+2. **Vercel:** New Project → this repo, root directory `frontend`, environment `BACKEND_URL=https://<your-render-service>.onrender.com`.
+
+Limits of the free plans: the API sleeps after 15 idle minutes (the first request then takes about a minute), and its disk is wiped on every sleep or restart.
+So the demo database starts fresh each time; the demo admin is re-created automatically so the app always opens at the login screen. For real use, deploy with Docker as above.
+
 ## Tech stack
 
 | Part | Technology |
